@@ -16,8 +16,8 @@
 	],
 	"services": [
 		{
-			"binding": "website",
-			"service": "website"
+			"binding": "feedback_wall",
+			"service": "feedback-wall"
 		}
 	]
 }

@@ -16,7 +16,7 @@ interface FeedbackService {
 }
 
 interface Env {
-  website: Fetcher & FeedbackService;
+  feedback_wall: Fetcher & FeedbackService;
   FEEDBACK_ROOM: DurableObjectNamespace;
 }
 
@@ -25,7 +25,7 @@ export default {
 		const url = new URL(request.url);
 		if (url.pathname === "/api/feedback") {
 			const { text } = (await request.json()) as { text: string }
-			const result = await env.website.submitFeedback(text)
+			const result = await env.feedback_wall.submitFeedback(text)
 		}
 		return new Response("Hello World!");
 	},

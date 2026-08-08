@@ -11,8 +11,22 @@
  * Learn more at https://developers.cloudflare.com/workers/
  */
 
+interface FeedbackService {
+  submitFeedback(text: string): Promise<{ ok: boolean; error?: string }>;
+}
+
+interface Env {
+  website: Fetcher & FeedbackService;
+  FEEDBACK_ROOM: DurableObjectNamespace;
+}
+
 export default {
-	async fetch(request, env, ctx): Promise<Response> {
+	async fetch(request, env): Promise<Response> {
+		const url = new URL(request.url);
+		if (url.pathname === "/api/feedback") {
+			const { text } = (await request.json()) as { text: string }
+			const result = await env.website.submitFeedback(text)
+		}
 		return new Response("Hello World!");
 	},
 } satisfies ExportedHandler<Env>;
